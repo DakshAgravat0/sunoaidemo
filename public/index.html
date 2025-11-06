@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Music Generator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>AI Music Generator</h1>
+        <p class="muted">Describe music, generate a track.</p>
+      </header>
+
+      <section class="controls">
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" rows="4" placeholder="e.g., upbeat synthwave with driving bass and retro drums"></textarea>
+
+        <div class="row">
+          <div class="field">
+            <label for="duration">Duration (seconds)</label>
+            <input id="duration" type="number" min="5" max="60" value="10" />
+          </div>
+          <div class="field">
+            <label for="cfg">Creativity (CFG Scale)</label>
+            <input id="cfg" type="number" min="1" max="15" value="7" />
+          </div>
+        </div>
+
+        <button id="generateBtn">Generate</button>
+        <div id="status" class="status"></div>
+      </section>
+
+      <section class="player" id="playerSection" hidden>
+        <h2>Result</h2>
+        <audio id="player" controls></audio>
+        <a id="downloadLink" download="ai-music.wav">Download WAV</a>
+      </section>
+
+      <footer>
+        <span class="muted">Powered by Stability AI Stable Audio</span>
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
